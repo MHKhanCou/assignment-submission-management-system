@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import {
-  Alert, AssignmentStatusBadge, Badge, Button, Card, Empty, PageHeader, formatDateTime,
+  Alert, AssignmentStatusBadge, Badge, Button, Card, Empty, LinkButton, PageHeader, formatDateTime,
 } from "@/components/ui";
 import { api } from "@/lib/api";
 import type { Assignment, AssignmentStatus, PagedResult } from "@/lib/types";
@@ -55,9 +55,7 @@ export default function TeacherAssignmentsPage() {
         title="My Assignments"
         description="Assignments you have created for your allocated classes and subjects."
         action={
-          <Link href="/teacher/new">
-            <Button>New assignment</Button>
-          </Link>
+          <LinkButton href="/teacher/new">New assignment</LinkButton>
         }
       />
 
@@ -90,11 +88,9 @@ export default function TeacherAssignmentsPage() {
               <p className="mt-3 text-sm text-slate-600">Due {formatDateTime(assignment.deadline)}</p>
 
               <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
-                <Link href={`/teacher/assignments/${assignment.id}`}>
-                  <Button variant="secondary">
-                    Review submissions ({assignment.submissionCount})
-                  </Button>
-                </Link>
+                <LinkButton href={`/teacher/assignments/${assignment.id}`} variant="secondary">
+                  Review submissions ({assignment.submissionCount})
+                </LinkButton>
 
                 {assignment.status === "Draft" && (
                   <Button onClick={() => changeStatus(assignment.id, "Published")}>Publish</Button>

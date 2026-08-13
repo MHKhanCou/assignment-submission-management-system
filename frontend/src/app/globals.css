@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
+/*
+ * This application deliberately commits to a single light palette: every screen is
+ * built on slate-50 surfaces with white cards and slate-900 text.
+ *
+ * The Next.js starter shipped a `prefers-color-scheme: dark` override that repainted
+ * `body` near-black while leaving those component colours untouched, which rendered
+ * dark text on a dark background for anyone whose OS is set to dark mode. Rather than
+ * half-support a second theme, the palette is pinned here so the UI looks the same
+ * for every evaluator.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc; /* slate-50 */
+  --foreground: #0f172a; /* slate-900 */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 }

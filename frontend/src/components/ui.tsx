@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes } from "react";
 import type { AssignmentStatus, SubmissionStatus } from "@/lib/types";
 
@@ -23,22 +24,50 @@ export function PageHeader({ title, description, action }: { title: string; desc
   );
 }
 
+type Variant = "primary" | "secondary" | "danger";
+
+const VARIANT_STYLES: Record<Variant, string> = {
+  primary: "bg-slate-900 text-white hover:bg-slate-700",
+  secondary: "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50",
+  danger: "bg-red-600 text-white hover:bg-red-500",
+};
+
+const BUTTON_BASE =
+  "inline-block rounded-md px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50";
+
+export function buttonClasses(variant: Variant = "primary", extra = "") {
+  return `${BUTTON_BASE} ${VARIANT_STYLES[variant]} ${extra}`;
+}
+
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "danger";
+  variant?: Variant;
 };
 
 export function Button({ variant = "primary", className = "", ...props }: ButtonProps) {
-  const styles = {
-    primary: "bg-slate-900 text-white hover:bg-slate-700",
-    secondary: "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50",
-    danger: "bg-red-600 text-white hover:bg-red-500",
-  }[variant];
+  return <button className={buttonClasses(variant, className)} {...props} />;
+}
 
+/**
+ * A navigation control that looks like a button.
+ *
+ * Deliberately NOT `<Link><Button/></Link>`: a <button> nested inside an <a> is invalid
+ * HTML, and the button swallows the click so the navigation never fires.
+ */
+export function LinkButton({
+  href,
+  variant = "primary",
+  className = "",
+  children,
+}: {
+  href: string;
+  variant?: Variant;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <button
-      className={`rounded-md px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`}
-      {...props}
-    />
+    <Link href={href} className={buttonClasses(variant, className)}>
+      {children}
+    </Link>
   );
 }
 

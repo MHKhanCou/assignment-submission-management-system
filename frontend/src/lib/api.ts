@@ -14,7 +14,15 @@ export const tokenStore = {
   getUser: () => {
     if (typeof window === "undefined") return null;
     const raw = localStorage.getItem(USER_KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      // A corrupt or partially written value must not crash app startup:
+      // throwing here would leave the shell stuck on "Loading..." with no way out.
+      tokenStore.clear();
+      return null;
+    }
   },
   setUser: (user: unknown) => localStorage.setItem(USER_KEY, JSON.stringify(user)),
 };
@@ -82,7 +90,11 @@ async function request<T>(
 
   if (response.status === 204) return undefined as T;
 
-  return (await response.json()) as T;
+  // Tolerate a success response with no body rather than throwing a raw JSON parse error.
+  const body = await response.text();
+  if (!body) return undefined as T;
+
+  return JSON.parse(body) as T;
 }
 
 export const api = {
