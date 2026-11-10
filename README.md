@@ -2,7 +2,7 @@
 
 Role-based coursework system (admin, teacher, student). Teachers create assignments for
 their allocated class+subject pairs; students submit answers for their enrolled classes and
-get marks/feedback. Built for the OnnoRokom Projukti recruitment project.
+get marks/feedback.
 
 ## Stack
 
