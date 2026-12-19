@@ -58,14 +58,14 @@ export default function AdminAllocationsPage() {
   return (
     <AppShell allow="Admin">
       <PageHeader
-        title="Teachers & Enrolment"
-        description="Assign teachers to a subject within a class, and place students into classes. These links control who can create and see each assignment."
+        title="Instructors & Enrolment"
+        description="Assign an instructor to a course within a cohort, and place students into cohorts. These links control who can author content and who can see it."
       />
 
       <Alert>{error}</Alert>
 
       <Card className="mb-4">
-        <h2 className="mb-4 font-medium text-slate-900">Assign a teacher to a class &amp; subject</h2>
+        <h2 className="mb-4 font-medium text-slate-900">Assign an instructor to a cohort &amp; course</h2>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -76,30 +76,30 @@ export default function AdminAllocationsPage() {
           }}
           className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
         >
-          <Field label="Class">
+          <Field label="Cohort">
             <Select required value={allocForm.schoolClassId} onChange={(e) => setAllocForm({ ...allocForm, schoolClassId: e.target.value })}>
               <option value="">Select…</option>
               {classes.map((c) => <option key={c.id} value={c.id}>{classLabel(c)}</option>)}
             </Select>
           </Field>
-          <Field label="Subject">
+          <Field label="Course">
             <Select required value={allocForm.subjectId} onChange={(e) => setAllocForm({ ...allocForm, subjectId: e.target.value })}>
               <option value="">Select…</option>
               {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </Select>
           </Field>
-          <Field label="Teacher">
+          <Field label="Instructor">
             <Select required value={allocForm.teacherId} onChange={(e) => setAllocForm({ ...allocForm, teacherId: e.target.value })}>
               <option value="">Select…</option>
               {teachers.map((t) => <option key={t.id} value={t.id}>{t.fullName}</option>)}
             </Select>
           </Field>
-          <Button type="submit">Assign teacher</Button>
+          <Button type="submit">Assign instructor</Button>
         </form>
       </Card>
 
       <div className="mb-8">
-        <Table headers={["Class", "Subject", "Teacher", ""]}>
+        <Table headers={["Cohort", "Course", "Instructor", ""]}>
           {allocations.length === 0 ? (
             <tr><td colSpan={4}><Empty>No teaching allocations yet.</Empty></td></tr>
           ) : (
@@ -118,7 +118,7 @@ export default function AdminAllocationsPage() {
       </div>
 
       <Card className="mb-4">
-        <h2 className="mb-4 font-medium text-slate-900">Enrol a student in a class</h2>
+        <h2 className="mb-4 font-medium text-slate-900">Enrol a student in a cohort</h2>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -129,7 +129,7 @@ export default function AdminAllocationsPage() {
           }}
           className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:items-end"
         >
-          <Field label="Class">
+          <Field label="Cohort">
             <Select required value={enrolForm.schoolClassId} onChange={(e) => setEnrolForm({ ...enrolForm, schoolClassId: e.target.value })}>
               <option value="">Select…</option>
               {classes.map((c) => <option key={c.id} value={c.id}>{classLabel(c)}</option>)}
@@ -145,7 +145,7 @@ export default function AdminAllocationsPage() {
         </form>
       </Card>
 
-      <Table headers={["Class", "Student", "Email", ""]}>
+      <Table headers={["Cohort", "Student", "Email", ""]}>
         {enrollments.length === 0 ? (
           <tr><td colSpan={4}><Empty>No enrolments yet.</Empty></td></tr>
         ) : (

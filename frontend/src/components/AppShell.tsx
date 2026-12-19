@@ -10,16 +10,18 @@ const NAV: Record<UserRole, { href: string; label: string }[]> = {
   Admin: [
     { href: "/admin", label: "Overview" },
     { href: "/admin/users", label: "Users" },
-    { href: "/admin/catalog", label: "Classes & Subjects" },
-    { href: "/admin/allocations", label: "Teachers & Enrolment" },
+    { href: "/admin/catalog", label: "Courses & Cohorts" },
+    { href: "/admin/allocations", label: "Instructors & Enrolment" },
     { href: "/admin/assignments", label: "All Assignments" },
     { href: "/admin/submissions", label: "All Submissions" },
   ],
   Teacher: [
+    { href: "/teacher/lessons", label: "Course Content" },
     { href: "/teacher", label: "My Assignments" },
     { href: "/teacher/new", label: "Create Assignment" },
   ],
   Student: [
+    { href: "/student/courses", label: "My Courses" },
     { href: "/student", label: "My Assignments" },
     { href: "/student/submissions", label: "My Submissions" },
   ],
@@ -61,7 +63,7 @@ export function AppShell({
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div>
-            <p className="text-sm font-semibold text-slate-900">Assignment &amp; Submission Management</p>
+            <p className="text-sm font-semibold text-slate-900">CodeLab</p>
             <p className="text-xs text-slate-500">
               {user.fullName} · {user.role}
             </p>

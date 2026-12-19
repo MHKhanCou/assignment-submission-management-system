@@ -16,9 +16,9 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 const DEMO_ACCOUNTS = [
-  { role: "Admin", email: "admin@school.edu", password: "Admin@123" },
-  { role: "Teacher", email: "teacher@school.edu", password: "Teacher@123" },
-  { role: "Student", email: "student@school.edu", password: "Student@123" },
+  { role: "Admin", email: "admin@codelab.dev", password: "Admin@123" },
+  { role: "Teacher", email: "teacher@codelab.dev", password: "Teacher@123" },
+  { role: "Student", email: "student@codelab.dev", password: "Student@123" },
 ];
 
 export default function LoginPage() {
@@ -53,9 +53,9 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
           <h1 className="text-2xl font-semibold text-slate-900">
-            Assignment &amp; Submission Management
+            CodeLab
           </h1>
-          <p className="mt-1 text-sm text-slate-600">Sign in to continue</p>
+          <p className="mt-1 text-sm text-slate-600">LMS for technical courses — sign in to continue</p>
         </div>
 
         <Card>
@@ -63,7 +63,7 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <Field label="Email" error={errors.email?.message}>
-              <Input type="email" autoComplete="email" placeholder="you@school.edu" {...register("email")} />
+              <Input type="email" autoComplete="email" placeholder="you@codelab.dev" {...register("email")} />
             </Field>
 
             <Field label="Password" error={errors.password?.message}>

@@ -53,7 +53,7 @@ export default function TeacherAssignmentsPage() {
     <AppShell allow="Teacher">
       <PageHeader
         title="My Assignments"
-        description="Assignments you have created for your allocated classes and subjects."
+        description="Assignments you have created for your allocated cohorts and courses."
         action={
           <LinkButton href="/teacher/new">New assignment</LinkButton>
         }

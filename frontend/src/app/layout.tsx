@@ -3,9 +3,9 @@ import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Assignment & Submission Management System",
+  title: "CodeLab — LMS for technical courses",
   description:
-    "Role-based assignment and submission management for schools and colleges.",
+    "Course delivery, lesson progress and assignment workflow for programming cohorts.",
 };
 
 export default function RootLayout({

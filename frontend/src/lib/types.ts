@@ -120,3 +120,34 @@ export interface StudentAssignment {
   canSubmit: boolean;
   mySubmission: Submission | null;
 }
+
+/** One unit of content inside a course offering (a cohort + course pair). */
+export interface Lesson {
+  id: string;
+  schoolClassId: string;
+  schoolClassName: string;
+  subjectId: string;
+  subjectName: string;
+  teacherId: string;
+  teacherName: string;
+  title: string;
+  contentMarkdown: string;
+  orderIndex: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string | null;
+  isCompletedByMe: boolean;
+  completionCount: number;
+}
+
+/** The signed-in student's progress through one course offering. */
+export interface CourseProgress {
+  schoolClassId: string;
+  schoolClassName: string;
+  subjectId: string;
+  subjectName: string;
+  teacherName: string;
+  totalLessons: number;
+  completedLessons: number;
+  percentComplete: number;
+}
