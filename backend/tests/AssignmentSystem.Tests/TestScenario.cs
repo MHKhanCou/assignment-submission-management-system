@@ -26,6 +26,7 @@ public sealed class TestScenario : IDisposable
 
     public AssignmentService Assignments { get; }
     public SubmissionService Submissions { get; }
+    public LessonService Lessons { get; }
     public CatalogService Catalog { get; }
     public UserService Users { get; }
 
@@ -61,6 +62,7 @@ public sealed class TestScenario : IDisposable
 
         Assignments = new AssignmentService(Db, Clock);
         Submissions = new SubmissionService(Db, Clock);
+        Lessons = new LessonService(Db, Clock);
         Catalog = new CatalogService(Db);
         Users = new UserService(Db);
 
@@ -154,6 +156,45 @@ public sealed class TestScenario : IDisposable
         Db.Submissions.Add(submission);
         Db.SaveChanges();
         return submission;
+    }
+
+    /// <summary>Adds a lesson authored by <see cref="Teacher"/> for Class 10 / Maths by default.</summary>
+    public Lesson GivenLesson(
+        bool isPublished = true,
+        int orderIndex = 1,
+        string title = "Test Lesson",
+        User? teacher = null,
+        Subject? subject = null,
+        SchoolClass? schoolClass = null)
+    {
+        var lesson = new Lesson
+        {
+            SchoolClass = schoolClass ?? Class10,
+            Subject = subject ?? Maths,
+            Teacher = teacher ?? Teacher,
+            Title = title,
+            ContentMarkdown = "Lesson body",
+            OrderIndex = orderIndex,
+            IsPublished = isPublished
+        };
+
+        Db.Lessons.Add(lesson);
+        Db.SaveChanges();
+        return lesson;
+    }
+
+    public LessonCompletion GivenCompletion(Lesson lesson, User? student = null)
+    {
+        var completion = new LessonCompletion
+        {
+            Lesson = lesson,
+            Student = student ?? Student,
+            CompletedAt = Clock.UtcNow
+        };
+
+        Db.LessonCompletions.Add(completion);
+        Db.SaveChanges();
+        return completion;
     }
 
     public void Dispose() => Db.Dispose();

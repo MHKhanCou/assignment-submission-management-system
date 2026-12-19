@@ -79,6 +79,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICatalogService, CatalogService>();
 builder.Services.AddScoped<IAssignmentService, AssignmentService>();
 builder.Services.AddScoped<ISubmissionService, SubmissionService>();
+builder.Services.AddScoped<ILessonService, LessonService>();
 
 // ---------- MVC + validation ----------
 builder.Services.AddControllers()
@@ -104,9 +105,9 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "Assignment & Submission Management API",
+        Title = "CodeLab API",
         Version = "v1",
-        Description = "Role-based assignment and submission management for schools and colleges."
+        Description = "LMS for technical courses: lessons, progress and assignment workflow for cohorts."
     });
 
     var scheme = new OpenApiSecurityScheme
@@ -136,8 +137,8 @@ app.UseSerilogRequestLogging();
 app.UseSwagger();
 app.UseSwaggerUI(options =>
 {
-    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Assignment & Submission Management API v1");
-    options.DocumentTitle = "Assignment & Submission Management API";
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "CodeLab API v1");
+    options.DocumentTitle = "CodeLab API";
 });
 
 app.UseCors("Frontend");

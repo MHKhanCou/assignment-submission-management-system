@@ -141,3 +141,25 @@ public class ChangeAssignmentStatusRequestValidator : AbstractValidator<ChangeAs
         RuleFor(x => x.Status).IsInEnum();
     }
 }
+
+public class CreateLessonRequestValidator : AbstractValidator<CreateLessonRequest>
+{
+    public CreateLessonRequestValidator()
+    {
+        RuleFor(x => x.SchoolClassId).NotEmpty();
+        RuleFor(x => x.SubjectId).NotEmpty();
+        RuleFor(x => x.Title).NotEmpty().MaximumLength(200);
+        RuleFor(x => x.ContentMarkdown).MaximumLength(20000);
+        RuleFor(x => x.OrderIndex).GreaterThanOrEqualTo(0);
+    }
+}
+
+public class UpdateLessonRequestValidator : AbstractValidator<UpdateLessonRequest>
+{
+    public UpdateLessonRequestValidator()
+    {
+        RuleFor(x => x.Title).NotEmpty().MaximumLength(200);
+        RuleFor(x => x.ContentMarkdown).MaximumLength(20000);
+        RuleFor(x => x.OrderIndex).GreaterThanOrEqualTo(0);
+    }
+}
