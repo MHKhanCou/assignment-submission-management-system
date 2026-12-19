@@ -5,6 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <!-- Matches the API project so the test host starts on machines without .NET 9. -->
+    <RollForward>Major</RollForward>
   </PropertyGroup>
 
   <ItemGroup>

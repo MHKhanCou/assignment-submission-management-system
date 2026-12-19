@@ -4,6 +4,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Run on a newer installed runtime when .NET 9 itself is absent (e.g. SDK 10 only). -->
+    <RollForward>Major</RollForward>
     <!-- Feeds the XML summaries above controllers and DTOs into the Swagger UI. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);1591</NoWarn>
