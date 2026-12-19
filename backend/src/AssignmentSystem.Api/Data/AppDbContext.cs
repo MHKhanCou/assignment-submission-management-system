@@ -14,6 +14,8 @@ public class AppDbContext : DbContext
     public DbSet<Enrollment> Enrollments => Set<Enrollment>();
     public DbSet<Assignment> Assignments => Set<Assignment>();
     public DbSet<Submission> Submissions => Set<Submission>();
+    public DbSet<Lesson> Lessons => Set<Lesson>();
+    public DbSet<LessonCompletion> LessonCompletions => Set<LessonCompletion>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -96,6 +98,35 @@ public class AppDbContext : DbContext
                 .HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(x => x.GradedByTeacher).WithMany()
                 .HasForeignKey(x => x.GradedByTeacherId).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        b.Entity<Lesson>(e =>
+        {
+            e.Property(x => x.Title).IsRequired().HasMaxLength(200);
+            e.Property(x => x.ContentMarkdown).IsRequired().HasMaxLength(20000);
+
+            // The reading order of an offering is queried together with its lessons on every page load.
+            e.HasIndex(x => new { x.SchoolClassId, x.SubjectId, x.OrderIndex });
+
+            // Same policy as assignments: coursework-bearing reference data is never cascade-deleted.
+            e.HasOne(x => x.SchoolClass).WithMany(x => x.Lessons)
+                .HasForeignKey(x => x.SchoolClassId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.Subject).WithMany(x => x.Lessons)
+                .HasForeignKey(x => x.SubjectId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.Teacher).WithMany(x => x.AuthoredLessons)
+                .HasForeignKey(x => x.TeacherId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<LessonCompletion>(e =>
+        {
+            // A student completes a lesson at most once. The index is the database's guarantee;
+            // the service also checks first, because the in-memory test provider ignores indexes.
+            e.HasIndex(x => new { x.LessonId, x.StudentId }).IsUnique();
+
+            e.HasOne(x => x.Lesson).WithMany(x => x.Completions)
+                .HasForeignKey(x => x.LessonId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.Student).WithMany(x => x.LessonCompletions)
+                .HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

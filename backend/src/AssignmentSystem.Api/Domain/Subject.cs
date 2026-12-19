@@ -9,4 +9,5 @@ public class Subject
 
     public ICollection<ClassSubjectTeacher> TeacherAssignments { get; set; } = new List<ClassSubjectTeacher>();
     public ICollection<Assignment> Assignments { get; set; } = new List<Assignment>();
+    public ICollection<Lesson> Lessons { get; set; } = new List<Lesson>();
 }

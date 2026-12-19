@@ -235,5 +235,85 @@ BEGIN
     VALUES ('20260813074756_InitialCreate', '9.0.9');
     END IF;
 END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261219041714_AddLessons') THEN
+    CREATE TABLE "Lessons" (
+        "Id" uuid NOT NULL,
+        "SchoolClassId" uuid NOT NULL,
+        "SubjectId" uuid NOT NULL,
+        "TeacherId" uuid NOT NULL,
+        "Title" character varying(200) NOT NULL,
+        "ContentMarkdown" character varying(20000) NOT NULL,
+        "OrderIndex" integer NOT NULL,
+        "IsPublished" boolean NOT NULL,
+        "CreatedAt" timestamp with time zone NOT NULL,
+        "UpdatedAt" timestamp with time zone,
+        CONSTRAINT "PK_Lessons" PRIMARY KEY ("Id"),
+        CONSTRAINT "FK_Lessons_SchoolClasses_SchoolClassId" FOREIGN KEY ("SchoolClassId") REFERENCES "SchoolClasses" ("Id") ON DELETE RESTRICT,
+        CONSTRAINT "FK_Lessons_Subjects_SubjectId" FOREIGN KEY ("SubjectId") REFERENCES "Subjects" ("Id") ON DELETE RESTRICT,
+        CONSTRAINT "FK_Lessons_Users_TeacherId" FOREIGN KEY ("TeacherId") REFERENCES "Users" ("Id") ON DELETE RESTRICT
+    );
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261219041714_AddLessons') THEN
+    CREATE TABLE "LessonCompletions" (
+        "Id" uuid NOT NULL,
+        "LessonId" uuid NOT NULL,
+        "StudentId" uuid NOT NULL,
+        "CompletedAt" timestamp with time zone NOT NULL,
+        CONSTRAINT "PK_LessonCompletions" PRIMARY KEY ("Id"),
+        CONSTRAINT "FK_LessonCompletions_Lessons_LessonId" FOREIGN KEY ("LessonId") REFERENCES "Lessons" ("Id") ON DELETE CASCADE,
+        CONSTRAINT "FK_LessonCompletions_Users_StudentId" FOREIGN KEY ("StudentId") REFERENCES "Users" ("Id") ON DELETE RESTRICT
+    );
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261219041714_AddLessons') THEN
+    CREATE UNIQUE INDEX "IX_LessonCompletions_LessonId_StudentId" ON "LessonCompletions" ("LessonId", "StudentId");
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261219041714_AddLessons') THEN
+    CREATE INDEX "IX_LessonCompletions_StudentId" ON "LessonCompletions" ("StudentId");
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261219041714_AddLessons') THEN
+    CREATE INDEX "IX_Lessons_SchoolClassId_SubjectId_OrderIndex" ON "Lessons" ("SchoolClassId", "SubjectId", "OrderIndex");
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261219041714_AddLessons') THEN
+    CREATE INDEX "IX_Lessons_SubjectId" ON "Lessons" ("SubjectId");
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261219041714_AddLessons') THEN
+    CREATE INDEX "IX_Lessons_TeacherId" ON "Lessons" ("TeacherId");
+    END IF;
+END $EF$;
+
+DO $EF$
+BEGIN
+    IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261219041714_AddLessons') THEN
+    INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+    VALUES ('20261219041714_AddLessons', '9.0.9');
+    END IF;
+END $EF$;
 COMMIT;
 

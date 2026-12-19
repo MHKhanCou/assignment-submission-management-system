@@ -14,4 +14,5 @@ public class SchoolClass
     public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
     public ICollection<ClassSubjectTeacher> TeacherAssignments { get; set; } = new List<ClassSubjectTeacher>();
     public ICollection<Assignment> Assignments { get; set; } = new List<Assignment>();
+    public ICollection<Lesson> Lessons { get; set; } = new List<Lesson>();
 }

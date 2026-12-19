@@ -13,8 +13,10 @@ public class User
     // Teacher side
     public ICollection<ClassSubjectTeacher> TeachingAssignments { get; set; } = new List<ClassSubjectTeacher>();
     public ICollection<Assignment> AuthoredAssignments { get; set; } = new List<Assignment>();
+    public ICollection<Lesson> AuthoredLessons { get; set; } = new List<Lesson>();
 
     // Student side
     public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
     public ICollection<Submission> Submissions { get; set; } = new List<Submission>();
+    public ICollection<LessonCompletion> LessonCompletions { get; set; } = new List<LessonCompletion>();
 }

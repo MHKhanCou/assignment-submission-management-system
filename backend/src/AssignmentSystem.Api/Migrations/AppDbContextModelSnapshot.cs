@@ -138,6 +138,79 @@ namespace AssignmentSystem.Api.Migrations
                     b.ToTable("Enrollments");
                 });
 
+            modelBuilder.Entity("AssignmentSystem.Api.Domain.Lesson", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ContentMarkdown")
+                        .IsRequired()
+                        .HasMaxLength(20000)
+                        .HasColumnType("character varying(20000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("SchoolClassId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("SubjectId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubjectId");
+
+                    b.HasIndex("TeacherId");
+
+                    b.HasIndex("SchoolClassId", "SubjectId", "OrderIndex");
+
+                    b.ToTable("Lessons");
+                });
+
+            modelBuilder.Entity("AssignmentSystem.Api.Domain.LessonCompletion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("LessonId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("LessonId", "StudentId")
+                        .IsUnique();
+
+                    b.ToTable("LessonCompletions");
+                });
+
             modelBuilder.Entity("AssignmentSystem.Api.Domain.SchoolClass", b =>
                 {
                     b.Property<Guid>("Id")
@@ -359,6 +432,52 @@ namespace AssignmentSystem.Api.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("AssignmentSystem.Api.Domain.Lesson", b =>
+                {
+                    b.HasOne("AssignmentSystem.Api.Domain.SchoolClass", "SchoolClass")
+                        .WithMany("Lessons")
+                        .HasForeignKey("SchoolClassId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AssignmentSystem.Api.Domain.Subject", "Subject")
+                        .WithMany("Lessons")
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AssignmentSystem.Api.Domain.User", "Teacher")
+                        .WithMany("AuthoredLessons")
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SchoolClass");
+
+                    b.Navigation("Subject");
+
+                    b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("AssignmentSystem.Api.Domain.LessonCompletion", b =>
+                {
+                    b.HasOne("AssignmentSystem.Api.Domain.Lesson", "Lesson")
+                        .WithMany("Completions")
+                        .HasForeignKey("LessonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AssignmentSystem.Api.Domain.User", "Student")
+                        .WithMany("LessonCompletions")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Lesson");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("AssignmentSystem.Api.Domain.Submission", b =>
                 {
                     b.HasOne("AssignmentSystem.Api.Domain.Assignment", "Assignment")
@@ -390,11 +509,18 @@ namespace AssignmentSystem.Api.Migrations
                     b.Navigation("Submissions");
                 });
 
+            modelBuilder.Entity("AssignmentSystem.Api.Domain.Lesson", b =>
+                {
+                    b.Navigation("Completions");
+                });
+
             modelBuilder.Entity("AssignmentSystem.Api.Domain.SchoolClass", b =>
                 {
                     b.Navigation("Assignments");
 
                     b.Navigation("Enrollments");
+
+                    b.Navigation("Lessons");
 
                     b.Navigation("TeacherAssignments");
                 });
@@ -403,6 +529,8 @@ namespace AssignmentSystem.Api.Migrations
                 {
                     b.Navigation("Assignments");
 
+                    b.Navigation("Lessons");
+
                     b.Navigation("TeacherAssignments");
                 });
 
@@ -410,7 +538,11 @@ namespace AssignmentSystem.Api.Migrations
                 {
                     b.Navigation("AuthoredAssignments");
 
+                    b.Navigation("AuthoredLessons");
+
                     b.Navigation("Enrollments");
+
+                    b.Navigation("LessonCompletions");
 
                     b.Navigation("Submissions");
 
