@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm ci",
+  "regions": ["iad1"],
+  "env": {
+    "NEXT_PUBLIC_API_BASE_URL": {
+      "development": "http://localhost:5080",
+      "production": "@codelab-api-url"
+    }
+  },
+  "github": {
+    "silent": true
+  }
+}
